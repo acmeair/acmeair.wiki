@@ -10,33 +10,33 @@ Install the following development tools:
 
 Install the one dependency that isn't available in Maven (WebSphere eXtreme Scale library):
 
-mvn install:install-file -Dfile=objectgrid.jar -DgroupId=com.ibm.websphere.objectgrid -DartifactId=objectgrid -Dversion=8.6.0.0-GA -Dpackaging=jar
+* cd \wxs\lib
+* mvn install:install-file -Dfile=objectgrid.jar -DgroupId=com.ibm.websphere.objectgrid -DartifactId=objectgrid -Dversion=8.6.0.0-GA -Dpackaging=jar
 
 Build the code:
 
-mvn clean compile package install
+* mvn clean compile package install
 
 Start WebSphere eXtreme Scale
 
-cd objectgrid
-xcopy gettingstarted\*.* acmeair\. /s/e/i/v/q
-.\startcat
-.\startcontainer c0
+* cd objectgrid
+* xcopy gettingstarted\*.* acmeair\. /s/e/i/v/q
+* .\startcat
+* .\startcontainer c0
 
 Load the data into the data grid:
 
-cd acmeair-load
-mvn exec:java
+* cd acmeair-loader
+* mvn exec:java
 
 Create and start the WebSphere Liberty server and then deploy the application
 
-server create server1
-server start server1
-copy acmeair-webapp\target\acmeair-webapp-1.0-SNAPSHOT.war \wlp\usr\servers\server1\dropins\.
+* bin\server create server1
+* bin\server start server1
+* copy acmeair-webapp\target\acmeair-webapp-1.0-SNAPSHOT.war \wlp\usr\servers\server1\dropins\.
 
 Load the following url:
 
-http://localhost:9080/acmeair-webapp-1.0-SNAPSHOT
+* http://localhost:9080/acmeair-webapp-1.0-SNAPSHOT
  
-
 
