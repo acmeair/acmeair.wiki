@@ -13,6 +13,10 @@ Install the one dependency that isn't available in Maven (WebSphere eXtreme Scal
 * cd \wxs\lib
 * mvn install:install-file -Dfile=objectgrid.jar -DgroupId=com.ibm.websphere.objectgrid -DartifactId=objectgrid -Dversion=8.6.0.0-GA -Dpackaging=jar
 
+Get Java, Maven, Git, etc into Path and JAVA_HOME set
+
+* TODO - document
+
 Build the code:
 
 * mvn clean compile package install
