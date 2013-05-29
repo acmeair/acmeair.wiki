@@ -24,8 +24,9 @@ Start WebSphere eXtreme Scale by using the getting started sample
 * cd acmeair
 * edit the env.bat to point to your build output (TODO: be specific here of how)
 ** SET SAMPLE_SERVER_CLASSPATH=%SAMPLE_HOME%\server\bin;%SAMPLE_COMMON_CLASSPATH%;C:\work\eclipse\acmeair\acmeair-common\target\classes;C:\work\eclipse\acmeair\acmeair-services-wxs\target\classes;C:\Users\aspyker\.m2\repository\commons-logging\commons-logging\1.1.1\commons-logging-1.1.1.jar
-* .\startcat
-* .\startcontainer c0
+* .\runcat
+* in another window...
+* .\runcontainer c0
 
 Load the data into the data grid:
 
