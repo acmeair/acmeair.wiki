@@ -23,6 +23,7 @@ Start WebSphere eXtreme Scale by using the getting started sample
 * xcopy gettingstarted\*.* acmeair\. /s/e/i/v/q
 * cd acmeair
 * edit the env.bat to point to your build output (TODO: be specific here of how)
+** SET SAMPLE_SERVER_CLASSPATH=%SAMPLE_HOME%\server\bin;%SAMPLE_COMMON_CLASSPATH%;C:\work\eclipse\acmeair\acmeair-common\target\classes;C:\work\eclipse\acmeair\acmeair-services-wxs\target\classes;C:\Users\aspyker\.m2\repository\commons-logging\commons-logging\1.1.1\commons-logging-1.1.1.jar
 * .\startcat
 * .\startcontainer c0
 
@@ -41,4 +42,3 @@ Load the following url:
 
 * http://localhost:9080/acmeair-webapp-1.0-SNAPSHOT
  
-
