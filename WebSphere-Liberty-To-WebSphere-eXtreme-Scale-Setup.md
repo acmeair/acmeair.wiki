@@ -45,10 +45,10 @@ Create and start the WebSphere Liberty server and then deploy the application
 * cd %WLP_INSTALL_DIR%
 * bin\server create server1
 * edit usr\servers\server1\server.xml to add the following:
-*    <featureManager>
-        <feature>jaxrs-1.1</feature>
-        <feature>jndi-1.0</feature>
-    </featureManager>
+>     <featureManager>
+>         <feature>jaxrs-1.1</feature>
+>         <feature>jndi-1.0</feature>
+>     </featureManager>
 * bin\server start server1
 * copy acmeair-webapp\target\acmeair-webapp-1.0-SNAPSHOT.war \wlp\usr\servers\server1\dropins\.
 
