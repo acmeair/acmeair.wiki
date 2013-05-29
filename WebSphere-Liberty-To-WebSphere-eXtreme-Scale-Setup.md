@@ -38,7 +38,7 @@ set WXS_SERVERDIR=C:\work\java\ObjectGrid
 * Maven for building the project (http://maven.apache.org/download.cgi)
 * Ensure git.exe and mvn.bat are in your path
 
-## Install the one dependency that isn't available in Maven (WebSphere eXtreme Scale library):
+## Install the dependency that isn't available in Maven public repositories:
 ```
 cd %WXS_SERVERDIR%\lib
 mvn install:install-file -Dfile=objectgrid.jar -DgroupId=com.ibm.websphere.objectgrid -DartifactId=objectgrid -Dversion=8.6.0.1 -Dpackaging=jar
