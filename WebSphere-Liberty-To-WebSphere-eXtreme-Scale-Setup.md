@@ -19,7 +19,7 @@ Build the code:
 
 Start WebSphere eXtreme Scale by using the getting started sample
 
-* cd objectgrid
+* cd %OBJECT_GRID_INSTALL_DIR% (objectgrid)
 * xcopy gettingstarted\*.* acmeair\. /s/e/i/v/q
 * cd acmeair
 * edit the env.bat to point to your build output (TODO: be specific here of how)
@@ -29,11 +29,13 @@ Start WebSphere eXtreme Scale by using the getting started sample
 
 Load the data into the data grid:
 
+* cd %ACMEAIR_SOURCE_DIR%
 * cd acmeair-loader
 * mvn exec:java
 
 Create and start the WebSphere Liberty server and then deploy the application
 
+* cd %WLP_INSTALL_DIR%
 * bin\server create server1
 * bin\server start server1
 * copy acmeair-webapp\target\acmeair-webapp-1.0-SNAPSHOT.war \wlp\usr\servers\server1\dropins\.
