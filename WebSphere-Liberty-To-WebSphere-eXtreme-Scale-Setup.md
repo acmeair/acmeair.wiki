@@ -22,7 +22,15 @@ set WLP_SERVERDIR=C:\work\java\wlp
  
 * WebSphere eXtreme Scale 8.6.0.1
  * http://www.ibm.com/developerworks/downloads/ws/wsdg
- * Download the WebSphere 
+ * Download the trial zip in a file called "extremescaletrial860.zip"
+ * Unzip this zip into a directory
+ * For the rest of this section we will assume this to be the WXS_SERVERDIR
+```
+cd \work\java
+unzip extremescaletrial860.zip
+cd \work\java\ObjectGrid
+set WXS_SERVERDIR=C:\work\java\ObjectGrid
+```
 
 Install the following development tools:
 
