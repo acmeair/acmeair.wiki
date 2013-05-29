@@ -79,6 +79,7 @@ SET SAMPLE_SERVER_CLASSPATH=%SAMPLE_HOME%\server\bin;%SAMPLE_COMMON_CLASSPATH%;%
 cd %WXS_SERVERDIR%\acmeair
 copy /y %ACMEAIR_SRCDIR%\acmeair-services-wxs\src\main\resources\deployment.xml server\config\.
 copy /y %ACMEAIR_SRCDIR%\acmeair-services-wxs\src\main\resources\objectgrid.xml server\config\.
+```
 
 ## Now start the Acme Air WebSphere eXtreme Scale configuration catalog server and container server
 * In one window start the catalog server
