@@ -44,44 +44,71 @@ cd %WXS_SERVERDIR%\lib
 mvn install:install-file -Dfile=objectgrid.jar -DgroupId=com.ibm.websphere.objectgrid -DartifactId=objectgrid -Dversion=8.6.0.1 -Dpackaging=jar
 ```
 
-Get Java, Maven, Git, etc into Path and JAVA_HOME set
+## Get the Acme Air codebase
 
-
-Build the code:
-
+* Go into a directory that you want to have the code in and use git to clone it
 ```
+cd \work\eclipse
+git clone https://github.com/acmeair/acmeair.git
+```
+
+* For the rest of these instructions we will assume this to be the ACMEAIR_SRCDIR
+```
+set ACMEAIR_SRCDIR=\work\eclipse\acmeair
+```
+
+## Build the Acme Air codebase
+```
+cd %ACMEAIR_SRCDIR%
 mvn clean compile package install
 ```
 
-Start WebSphere eXtreme Scale by using the getting started sample
-
+## Create a WebSphere eXtreme Scale configuration
+* To create a new configuration we will create a copy of the "gettingstarted" configuration and customize it to a configuration and directory called "acmeair"
 ```
-cd %OBJECT_GRID_INSTALL_DIR% (objectgrid)
+cd %WXS_SERVERDIR%
 xcopy gettingstarted\*.* acmeair\. /s/e/i/v/q
-cd acmeair
-edit the env.bat to point to your build output (TODO: be specific here of how)
-SET SAMPLE_SERVER_CLASSPATH=%SAMPLE_HOME%\server\bin;%SAMPLE_COMMON_CLASSPATH%;C:\work\eclipse\acmeair\acmeair-common\target\classes;C:\work\eclipse\acmeair\acmeair-services-wxs\target\classes;C:\Users\aspyker\.m2\repository\commons-logging\commons-logging\1.1.1\commons-logging-1.1.1.jar
-copy %ACMEAIR_SOURCE_DIR%\acmeair-services-wxs\src\main\resources\deployment.xml %OBJECT_GRID_INSTALL_DIR%\acmeair\server\config\.
-copy %ACMEAIR_SOURCE_DIR%\acmeair-services-wxs\src\main\resources\objectgrid.xml %OBJECT_GRID_INSTALL_DIR%\acmeair\server\config\.
-.\runcat
-in another window...
-.\runcontainer c0
+```
+* Under %WXS_SERVERDIR%\acmeair, customize the env.bat to include pointers to the classes you have built
+* You will find a line with SAMPLE_SERVER_CLASSPATH, modify it as below (ensure these directories and jars exist based on your environment variables)
+```
+SET SAMPLE_SERVER_CLASSPATH=%SAMPLE_HOME%\server\bin;%SAMPLE_COMMON_CLASSPATH%;%ACMEAIR_SRCDIR%\acmeair-common\target\classes;%ACMEAIR_SRCDIR%\acmeair-services-wxs\target\classes;%HOMEPATH%\.m2\repository\commons-logging\commons-logging\1.1.1\commons-logging-1.1.1.jar
+```
+* Next we copy the Acme Air specific eXtreme Scale configuration files from our source directory
+```
+cd %WXS_SERVERDIR%\acmeair
+copy /y %ACMEAIR_SRCDIR%\acmeair-services-wxs\src\main\resources\deployment.xml server\config\.
+copy /y %ACMEAIR_SRCDIR%\acmeair-services-wxs\src\main\resources\objectgrid.xml server\config\.
+
+## Now start the Acme Air WebSphere eXtreme Scale configuration catalog server and container server
+* In one window start the catalog server
+```
+cd %WXS_SERVERDIR%\acmeair
+.\runcat.bat
+```
+* In another window start a single container server
+ * Ensure that you have set JAVA_HOME and have Java in the path as before
+```
+cd %WXS_SERVERDIR%\acmeair
+.\runcontainer.bat c0
+
 ```
 
-Load the data into the data grid:
-
+## Now we will load sample data into eXtreme Scale
+* In another window, we do this by running a Acme Air loader program
+ * Ensure you have JAVA_HOME, Java and Maven in your path as before
 ```
-cd %ACMEAIR_SOURCE_DIR%
-cd acmeair-loader
+cd %ACMEAIR_SRCDIR%\acmeair-loader
 mvn exec:java
 ```
+* You should see output that indicates flights and customers (200) were loaded
 
-Create and start the WebSphere Liberty server and then deploy the application
-
+## Create and start the WebSphere Liberty server and then deploy the application
 ```
-cd %WLP_INSTALL_DIR%
+cd %WLP_SERVERDIR%
 bin\server create server1
-edit usr\servers\server1\server.xml to add the following:
+```
+* Edit %WLP_SERVERDIR%\usr\servers\server1\server.xml to add the following as the first child of the server xml file:
 ```
 ```xml
      <featureManager>
@@ -89,14 +116,23 @@ edit usr\servers\server1\server.xml to add the following:
          <feature>jndi-1.0</feature>
      </featureManager>
 ```
+* Copy the web application you previously built
 ```
+copy ACMEAIR_SRCDIR%\acmeair-webapp\target\acmeair-webapp-1.0-SNAPSHOT.war %WLP_SERVERDIR%usr\servers\server1\dropins\.
+```
+* Start the WebSphere Liberty server
+```
+cd %WLP_SERVERDIR%
 bin\server start server1
-copy acmeair-webapp\target\acmeair-webapp-1.0-SNAPSHOT.war \wlp\usr\servers\server1\dropins\.
 ```
 
-Load the following url:
-
+## Finally look at the application
+* Load the following url:
 ```
 http://localhost:9080/acmeair-webapp-1.0-SNAPSHOT
 ```
+* Login (use the provided credentials), search for flights (suggest today between Paris and New York), book the flights, use the checkin link to cancel the bookings one at a time, view your account profile
+
+## Optionally, if you want you can use eclipse to work with the codebase
+* Tell eclipse to import existing projects into the workspace looking in %ACMEAIR_SRCDIR%
  
