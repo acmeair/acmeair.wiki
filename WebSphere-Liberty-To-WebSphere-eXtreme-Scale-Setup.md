@@ -110,7 +110,7 @@ cd %WLP_SERVERDIR%
 bin\server create server1
 ```
 * Edit %WLP_SERVERDIR%\usr\servers\server1\server.xml to add the following as the first child of the server xml file:
-```
+
 ```xml
      <featureManager>
          <feature>jaxrs-1.1</feature>
