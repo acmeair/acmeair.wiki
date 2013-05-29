@@ -20,7 +20,9 @@ java -jar wlp-developers-8.5.0.2.jar
 set WLP_SERVERDIR=C:\work\java\wlp
 ```
  
-* WebSphere eXtreme Scale XXXXXX (http://www.ibm.com/developerworks/downloads/ws/wsdg)
+* WebSphere eXtreme Scale 8.6.0.1
+ * http://www.ibm.com/developerworks/downloads/ws/wsdg
+ * Download the WebSphere 
 
 Install the following development tools:
 
