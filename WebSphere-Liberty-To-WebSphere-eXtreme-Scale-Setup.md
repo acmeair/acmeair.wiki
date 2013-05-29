@@ -17,10 +17,12 @@ Build the code:
 
 * mvn clean compile package install
 
-Start WebSphere eXtreme Scale
+Start WebSphere eXtreme Scale by using the getting started sample
 
 * cd objectgrid
 * xcopy gettingstarted\*.* acmeair\. /s/e/i/v/q
+* cd acmeair
+* edit the env.bat to point to your build output (TODO: be specific here of how)
 * .\startcat
 * .\startcontainer c0
 
