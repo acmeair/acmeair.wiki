@@ -15,6 +15,10 @@ Download the following free for developers or trial versions of WebSphere softwa
 java -jar wlp-developers-8.5.0.2.jar
 ```
  * At the end of the install it will ask for the directory and choose something like C:\work\java and it will create a directory call C:\work\java\wlp
+ * For the rest of this section we will assume this to be the WLP_SERVERDIR
+```
+set WLP_SERVERDIR=C:\work\java\wlp
+```
  
 * WebSphere eXtreme Scale XXXXXX (http://www.ibm.com/developerworks/downloads/ws/wsdg)
 
