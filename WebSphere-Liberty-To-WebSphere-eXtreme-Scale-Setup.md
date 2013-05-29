@@ -1,6 +1,10 @@
 Download the following free for developers or trial versions of WebSphere software:
 
-* WebSphere Liberty 8.5.0.2 (https://www.ibm.com/developerworks/community/blogs/wasdev/entry/download)
+* WebSphere Liberty 8.5.0.2
+ * https://www.ibm.com/developerworks/community/blogs/wasdev/entry/download
+ * Click on the "Download Release" image under "WebSphere Application Server V8.5 Liberty Profile"
+ * Click on the "Download" image, review and agree to the license, click the "Download Now" link and save the resulting "wlp-developers-8.5.0.2.jar" file.
+ 
 * WebSphere eXtreme Scale XXXXXX (http://www.ibm.com/developerworks/downloads/ws/wsdg)
 
 Install the following development tools:
