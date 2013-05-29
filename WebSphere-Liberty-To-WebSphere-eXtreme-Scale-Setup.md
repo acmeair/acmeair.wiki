@@ -1,9 +1,20 @@
+Add Java to your path and set your JAVA_HOME environment variable appropriately
+```
+set JAVA_HOME=C:\work\java\ibm-java-sdk-60-win-i386
+set PATH=%JAVA_HOME%\bin;%PATH%
+```
+
 Download the following free for developers or trial versions of WebSphere software:
 
 * WebSphere Liberty 8.5.0.2
  * https://www.ibm.com/developerworks/community/blogs/wasdev/entry/download
  * Click on the "Download Release" image under "WebSphere Application Server V8.5 Liberty Profile"
  * Click on the "Download" image, review and agree to the license, click the "Download Now" link and save the resulting "wlp-developers-8.5.0.2.jar" file.
+ * Install the file into a directory of your choice
+```
+java -jar wlp-developers-8.5.0.2.jar
+```
+ * At the end of the install it will ask for the directory and choose something like C:\work\java and it will create a directory call C:\work\java\wlp
  
 * WebSphere eXtreme Scale XXXXXX (http://www.ibm.com/developerworks/downloads/ws/wsdg)
 
