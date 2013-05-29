@@ -7,7 +7,7 @@ set PATH=%JAVA_HOME%\bin;%PATH%
 Download the following free for developers or trial versions of WebSphere software:
 
 * WebSphere Liberty 8.5.0.2
- * https://www.ibm.com/developerworks/community/blogs/wasdev/entry/download
+ * Download link:  https://www.ibm.com/developerworks/community/blogs/wasdev/entry/download
  * Click on the "Download Release" image under "WebSphere Application Server V8.5 Liberty Profile"
  * Click on the "Download" image, review and agree to the license, click the "Download Now" link and save the resulting "wlp-developers-8.5.0.2.jar" file.
  * Install the file into a directory of your choice
@@ -21,7 +21,7 @@ set WLP_SERVERDIR=C:\work\java\wlp
 ```
  
 * WebSphere eXtreme Scale 8.6.0.1
- * http://www.ibm.com/developerworks/downloads/ws/wsdg
+ * Download link:  http://www.ibm.com/developerworks/downloads/ws/wsdg
  * Download the trial zip in a file called "extremescaletrial860.zip"
  * Unzip this zip into a directory
  * For the rest of this section we will assume this to be the WXS_SERVERDIR
