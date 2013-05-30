@@ -119,7 +119,7 @@ bin\server create server1
 ```
 * Copy the web application you previously built
 ```text
-copy ACMEAIR_SRCDIR%\acmeair-webapp\target\acmeair-webapp-1.0-SNAPSHOT.war %WLP_SERVERDIR%usr\servers\server1\dropins\.
+copy %ACMEAIR_SRCDIR%\acmeair-webapp\target\acmeair-webapp-1.0-SNAPSHOT.war %WLP_SERVERDIR%usr\servers\server1\dropins\.
 ```
 * Start the WebSphere Liberty server
 ```text
