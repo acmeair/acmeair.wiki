@@ -73,6 +73,7 @@ xcopy gettingstarted\*.* acmeair\. /s/e/i/v/q
 * You will find a line with SAMPLE_SERVER_CLASSPATH, modify it as below (ensure these directories and jars exist based on your environment variables)
 ```text
 SET SAMPLE_SERVER_CLASSPATH=%SAMPLE_HOME%\server\bin;%SAMPLE_COMMON_CLASSPATH%;%ACMEAIR_SRCDIR%\acmeair-common\target\classes;%ACMEAIR_SRCDIR%\acmeair-services-wxs\target\classes;%HOMEPATH%\.m2\repository\commons-logging\commons-logging\1.1.1\commons-logging-1.1.1.jar
+
 ```
 * Next we copy the Acme Air specific eXtreme Scale configuration files from our source directory
 ```text
@@ -108,7 +109,7 @@ mvn exec:java
 cd %WLP_SERVERDIR%
 bin\server create server1
 ```
-* Edit %WLP_SERVERDIR%\usr\servers\server1\server.xml to add the following as the first child of the server xml file:
+* Edit %WLP_SERVERDIR%\usr\servers\server1\server.xml to change the featureManager section to:
 
 ```xml
      <featureManager>
