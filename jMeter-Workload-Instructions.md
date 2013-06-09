@@ -39,6 +39,13 @@ The workload can be driven using either the command line or jMeter's graphical i
 
 To run the workload using the command line, some additional steps are needed to configure what will be collected in the output. Edit the jmeter.properties file setting the summariser properties to get basic output reporting.
 
+```text
+log_level.jmeter.reporters.Summariser=INFO
+summariser.name=summary
+summariser.interval=30
+summariser.log=true
+```
+The following command will start jMeter, the summariser output will go to the log file and more detailed result data is collected in the jtl file. 
 
 ```text
 %ACMEAIR_SRCDIR%/bin/jmeter -n -t AcmeAir.jmx -j AcmeAir1.log -l AcmeAir1.jtl
