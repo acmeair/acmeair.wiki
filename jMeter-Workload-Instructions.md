@@ -50,3 +50,62 @@ The following command will start jMeter, the summariser output will go to the lo
 ```text
 %ACMEAIR_SRCDIR%/bin/jmeter -n -t AcmeAir.jmx -j AcmeAir1.log -l AcmeAir1.jtl
 ```
+
+
+
+## Instructions to run the workload for the NodeJS implementation
+
+In order to run the jMeter workload script with the NodeJS implementation of Acme Air, there are a couple of minor changes necessary.  
+
+*1*.) Change the CONTEXT_ROOT  user defined variable from /acmeair-webapp  to an empty value. 
+
+```text
+       <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+          <collectionProp name="Arguments.arguments">
+            <elementProp name="CONTEXT_ROOT" elementType="Argument">
+              <stringProp name="Argument.name">CONTEXT_ROOT</stringProp>
+              <stringProp name="Argument.value">/acmeair-webapp</stringProp>
+              <stringProp name="Argument.desc">prepended to all http urls</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+          </collectionProp>
+        </Arguments>
+```
+In the above stanza *Argument.value* should be changed to: 
+
+```text
+ <stringProp name="Argument.value"></stringProp>
+```
+
+
+
+*2*.) Change the port from 9080 to 3000 
+
+```text
+        <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">${WLP_HOSTS}</stringProp>
+          <stringProp name="HTTPSampler.port">9080</stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+          <stringProp name="HTTPSampler.protocol"></stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/acmeair-webapp</stringProp>
+          <stringProp name="HTTPSampler.concurrentPool">4</stringProp>
+        </ConfigTestElement>
+        <hashTree/>
+```
+The HTTPSampler.port property should be changed to be 3000 (or whichever port the target server is listening on).
+
+```text
+<stringProp name="HTTPSampler.port">3000</stringProp>
+```
+
+
+*3*.) When running the jmeter command add a Java systems property to the command line: 
+
+```text
+%ACMEAIR_SRCDIR%/bin/jmeter -DusePureIDs=true -n -t AcmeAir.jmx -j AcmeAir1.log -l AcmeAir1.jtl
+```
