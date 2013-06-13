@@ -29,7 +29,7 @@ Also needed is the json-simple library to jmeter's ext directory.
 * Download the json-simple-1.1.1.jar and copy the jar to %JMETER_DIR%/lib/ext/
 
 
-## Run the Workload  
+## Configure jMeter  
 
 ```text
 cd %ACMEAIR_SRCDIR%/acmeair-driver/src/main/scripts
@@ -47,11 +47,42 @@ summariser.log=true
 ```
 The following command will start jMeter, the summariser output will go to the log file and more detailed result data is collected in the jtl file. 
 
+
+## Run the Workload using the jMeter GUI 
+
+Running the jmeter command in the bin directory will bring up the jMeter GUI window (Figure 1). You can then open up the AcmeAir.jmx script file in to the jMeter GUI. The parameters of the run are configurable from the jMeter GUI window.  
+
+**Figure 1.** 
+![jMeter GUI, main screen](https://raw.github.com/acmeair/acmeair-webcontent/master/images/AcmeAir-jmx_main.png)
+
+
+The following is a list of some of the run configurations that can be adjusted:
+* **Number of Threads**: This is the number of virtual users to issue request on the Acme Air sample application.  For a brand new environment, it is recommended to start with a single user, and make sure there are no errors with the requests issued. Once satisfied that all requests are successful, the number of threads can be increased to the desired load. 
+* **Loop Count:**: The default script has the **Forever** and **Scheduler** check boxes selected, so the workload will run for a given time interval.  If preferred, the workload can be ran for a set number of loop instead by setting a value for this parameter.  
+* **Duration (seconds)**: The default for the AcmeAir.jmx script is to run for 10 minutes. 
+
+### Enabling jMeter listeners 
+There are four listeners that are already defined in the Acme Air test plan. These listeners are disabled by default as they are not needed when running jMeter in a command line mode, and add extra overhead.  When running the workload from the jMeter GUI, you will want to enable one or more of these listeners in order to see the results of the workload. Figure 2 shows the listeners included in the test plan. 
+
+**Figure 2.** 
+![AcmeAir test plan with listeners](https://raw.github.com/acmeair/acmeair-webcontent/master/images/AcmeAir-jmx_listeners.png)
+
+The most common listeners that you will most likely use are the *Summary Report* and *Aggregate Report*.
+To enable a listener, right click on the desired element, and select **Enable**.
+
+**Figure 3.** 
+![listners enabled](https://raw.github.com/acmeair/acmeair-webcontent/master/images/AcmeAir-jmx_listeners_enabled.png)
+
+The *View Results Tree* listener is especially useful when the workload is reporting errors during the test run.  It will show each request element that was executed with an icon next to it to indicate if it was successful or not.  you can then click on each of the request elements and see the details for the given request.  You can also view the raw request that was sent along with the response data returned from the server. 
+
+After setting the desired parameters for the test plan, and saving your changes, you can start the workload by clicking on the green triangle on the tool bar (Ctrl-R ).  While the test is running you can monitor the test's progress, and view the final results by clicking on one of the listeners that you have enabled. 
+ 
+## Run the Workload from the command line
+
+
 ```text
 %JMETER_DIR%/bin/jmeter -n -t AcmeAir.jmx -j AcmeAir1.log -l AcmeAir1.jtl
 ```
-
-
 
 ## Instructions to run the workload for the NodeJS implementation
 
