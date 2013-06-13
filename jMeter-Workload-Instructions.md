@@ -48,7 +48,7 @@ summariser.log=true
 The following command will start jMeter, the summariser output will go to the log file and more detailed result data is collected in the jtl file. 
 
 ```text
-%ACMEAIR_SRCDIR%/bin/jmeter -n -t AcmeAir.jmx -j AcmeAir1.log -l AcmeAir1.jtl
+%JMETER_DIR%/bin/jmeter -n -t AcmeAir.jmx -j AcmeAir1.log -l AcmeAir1.jtl
 ```
 
 
@@ -107,5 +107,5 @@ The HTTPSampler.port property should be changed to be 3000 (or whichever port th
 *3*.) When running the jmeter command add a Java systems property to the command line: 
 
 ```text
-%ACMEAIR_SRCDIR%/bin/jmeter -DusePureIDs=true -n -t AcmeAir.jmx -j AcmeAir1.log -l AcmeAir1.jtl
+%JMETER_DIR%/bin/jmeter -DusePureIDs=true -n -t AcmeAir.jmx -j AcmeAir1.log -l AcmeAir1.jtl
 ```
