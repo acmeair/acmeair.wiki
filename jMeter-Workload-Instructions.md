@@ -76,7 +76,9 @@ To enable a listener, right click on the desired element, and select **Enable**.
 The *View Results Tree* listener is especially useful when the workload is reporting errors during the test run.  It will show each request element that was executed with an icon next to it to indicate if it was successful or not.  you can then click on each of the request elements and see the details for the given request.  You can also view the raw request that was sent along with the response data returned from the server. 
 
 After setting the desired parameters for the test plan, and saving your changes, you can start the workload by clicking on the green triangle on the tool bar (Ctrl-R ).  While the test is running you can monitor the test's progress, and view the final results by clicking on one of the listeners that you have enabled. 
- 
+
+The listeners provide an option for writing the results to an output file.  In between doing multiple workload runs it is recommended that you clear the result data *Run* -> *Clear All* (Ctrl-E).  
+
 ## Run the Workload from the command line
 Alternatively, the workload can also be ran from the command line if desired. 
 
