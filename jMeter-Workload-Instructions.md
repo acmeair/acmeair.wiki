@@ -1,4 +1,4 @@
-These instructions will assist with setting up the workload for the Acme Air sample application using jMeter. 
+These instructions will assist with setting up the workload for the Acme Air sample application using JMeter. 
 ## Download Apache JMeter 
 
 * Download Link:  [http://jmeter.apache.org](http://jmeter.apache.org)
@@ -29,13 +29,13 @@ Also needed is the json-simple library to jmeter's ext directory.
 * Download the json-simple-1.1.1.jar and copy the jar to %JMETER_DIR%/lib/ext/
 
 
-## Configure jMeter  
+## Configure JMeter  
 
 ```text
 cd %ACMEAIR_SRCDIR%/acmeair-driver/src/main/scripts
 ```
 Edit the host.cvs file to be the appropriate name or address for the WebSphere Liberty server.
-The workload can be driven using either the command line or jMeter's graphical interface.  
+The workload can be driven using either the command line or JMeter's graphical interface.  
 
 To run the workload using the command line, some additional steps are needed to configure what will be collected in the output. Edit the jmeter.properties file setting the summariser properties to get basic output reporting.
 
@@ -45,15 +45,15 @@ summariser.name=summary
 summariser.interval=30
 summariser.log=true
 ```
-The following command will start jMeter, the summariser output will go to the log file and more detailed result data is collected in the jtl file. 
+The following command will start JMeter, the summariser output will go to the log file and more detailed result data is collected in the jtl file. 
 
 
-## Run the Workload using the jMeter GUI 
+## Run the Workload using the JMeter GUI 
 
-Running the jmeter command in the bin directory will bring up the jMeter GUI window (Figure 1). You can then open up the AcmeAir.jmx script file in to the jMeter GUI. The parameters of the run are configurable from the jMeter GUI window.  
+Running the jmeter command in the bin directory will bring up the JMeter GUI window (Figure 1). You can then open up the AcmeAir.jmx script file in to the JMeter GUI. The parameters of the run are configurable from the JMeter GUI window.  
 
 **Figure 1.** 
-![jMeter GUI, main screen](https://raw.github.com/acmeair/acmeair-webcontent/master/images/AcmeAir-jmx_main.png)
+![JMeter GUI, main screen](https://raw.github.com/acmeair/acmeair-webcontent/master/images/AcmeAir-jmx_main.png)
 
 
 The following is a list of some of the run configurations that can be adjusted:
@@ -61,8 +61,8 @@ The following is a list of some of the run configurations that can be adjusted:
 * **Loop Count:**: The default script has the **Forever** and **Scheduler** check boxes selected, so the workload will run for a given time interval.  If preferred, the workload can be ran for a set number of loop instead by setting a value for this parameter.  
 * **Duration (seconds)**: The default for the AcmeAir.jmx script is to run for 10 minutes. 
 
-### Enabling jMeter listeners 
-There are four listeners that are already defined in the Acme Air test plan. These listeners are disabled by default as they are not needed when running jMeter in a command line mode, and add extra overhead.  When running the workload from the jMeter GUI, you will want to enable one or more of these listeners in order to see the results of the workload. Figure 2 shows the listeners included in the test plan. 
+### Enabling JMeter listeners 
+There are four listeners that are already defined in the Acme Air test plan. These listeners are disabled by default as they are not needed when running JMeter in a command line mode, and add extra overhead.  When running the workload from the JMeter GUI, you will want to enable one or more of these listeners in order to see the results of the workload. Figure 2 shows the listeners included in the test plan. 
 
 **Figure 2.** 
 ![AcmeAir test plan with listeners](https://raw.github.com/acmeair/acmeair-webcontent/master/images/AcmeAir-jmx_listeners.png)
@@ -78,15 +78,21 @@ The *View Results Tree* listener is especially useful when the workload is repor
 After setting the desired parameters for the test plan, and saving your changes, you can start the workload by clicking on the green triangle on the tool bar (Ctrl-R ).  While the test is running you can monitor the test's progress, and view the final results by clicking on one of the listeners that you have enabled. 
  
 ## Run the Workload from the command line
+Alternatively, the workload can also be ran from the command line if desired. 
 
-
+The most common syntax for running the workload from the command line would be:
 ```text
 %JMETER_DIR%/bin/jmeter -n -t AcmeAir.jmx -j AcmeAir1.log -l AcmeAir1.jtl
 ```
+* **-n** This specifies JMeter is to run in non-gui mode 
+* **-t** The name of the JMeter test plan. 
+* **-j** The name of the output log file. 
+* **-l** The name of the output file to collect JMeter sampler results. 
+
 
 ## Instructions to run the workload for the NodeJS implementation
 
-In order to run the jMeter workload script with the NodeJS implementation of Acme Air, there are a couple of minor changes necessary.  
+In order to run the JMeter workload script with the NodeJS implementation of Acme Air, there are a couple of minor changes necessary.  
 
 *1*.) Change the CONTEXT_ROOT  user defined variable from /acmeair-webapp  to an empty value. 
 
