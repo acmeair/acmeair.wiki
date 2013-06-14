@@ -1,4 +1,4 @@
-Into here on Acme Air Project
+<center>![Acme Air Airplane, Acme Air Airplane](https://raw.github.com/acmeair/acmeair-webcontent/master/images/acmeAirplane.png)</center>
 
 ## Instructions on how to run and setup
 
