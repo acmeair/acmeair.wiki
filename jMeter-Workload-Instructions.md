@@ -35,18 +35,33 @@ Also needed is the json-simple library to jmeter's ext directory.
 cd %ACMEAIR_SRCDIR%/acmeair-driver/src/main/scripts
 ```
 Edit the host.cvs file to be the appropriate name or address for the WebSphere Liberty server.
-The workload can be driven using either the command line or JMeter's graphical interface.  
+The workload can be started using either the command line or JMeter's graphical interface.  
 
-To run the workload using the command line, some additional steps are needed to configure what will be collected in the output. Edit the jmeter.properties file setting the summariser properties to get basic output reporting.
+To run the workload using the command line, some additional steps are needed to configure what will be collected in the output. Edit the %JMETER_DIR%/bin/jmeter.properties file setting the summariser properties to get basic output reporting.
 
 ```text
+#---------------------------------------------------------------------------
+# Summariser - Generate Summary Results - configuration (mainly applies to non-GUI mode)
+#---------------------------------------------------------------------------
+#
 log_level.jmeter.reporters.Summariser=INFO
 summariser.name=summary
 summariser.interval=30
 summariser.log=true
 ```
-The following command will start JMeter, the summariser output will go to the log file and more detailed result data is collected in the jtl file. 
+Setting these properties will allow summary statistics to be printed on the console screen, as well as in the specified log file. 
 
+In addition to the data collected to the log file. JMeter can also collect the sampler result data of individual requests. What data is collected in this JTL file is fully configurable within the jmeter.properties file, and a basic set of data collection is enabled in JMeter by default. Adding too many metrics to be collected can add additional overhead to the workload process.  
+
+The default format of the JTL file output is csv. if desired, this can be switched to an XML format by changing the output_format property  
+```text
+jmeter.save.saveservice.output_format=xml
+```
+
+In addition to the standard metrics that are available within JMeter, the AcmeAir.jmx test plan also has some additional metrics available.  These custom metrics can be printed in the JTL output file by adding the sample_variables property to the %JMETER_DIR%/bin/user.properties file. 
+```text
+sample_variables=FLIGHTTOCOUNT,FLIGHTRETCOUNT,ONEWAY
+```
 
 ## Run the Workload using the JMeter GUI 
 
