@@ -6,21 +6,32 @@ set PATH=%JAVA_HOME%\bin;%PATH%
 
 ## Download the following free for developers or trial versions of WebSphere software
 
-WebSphere Liberty 8.5.0.2
+WebSphere Liberty 8.5.5.5
 * Download link:  https://www.ibm.com/developerworks/community/blogs/wasdev/entry/download
-* Click on the "Download Release" image under "WebSphere Application Server V8.5 Liberty Profile"
-* Click on the "Download" image, review and agree to the license, click the "Download Now" link and save the resulting "wlp-developers-8.5.0.2.jar" file.
-* Install the file into a directory of your choice
+* Click on the "Download V8.5.5" image under "WebSphere Application Server Liberty Profile"
+* Click on the "Download" image, review and agree to the license, click the "Download Now" link and save the resulting "wlp-developers-runtime-8.5.5.0.jar" file.
+
+* Download link:  https://www.ibm.com/developerworks/community/blogs/wasdev/entry/download
+* Click on the "Download V8.6" image under "WebSphere eXtreme Scale for Developers Liberty Profile"
+* Click on the "I confirm" button, review and agree to the license, click the "Download Now" link and save the resulting "wxs-wlp_8.6.0.2.jar" file.
+
+* Install the WebSphere Liberty Profile Developers Runtime file into a directory of your choice
 ```text
-java -jar wlp-developers-8.5.0.2.jar
+java -jar wlp-developers-runtime-8.5.0.2.jar
 ```
 * At the end of the install it will ask for the directory and choose something like C:\work\java and it will create a directory call C:\work\java\wlp
+
+* Install the "WebSphere eXtreme Scale for Developers Liberty Profile" file into the same directory as the developers runtime
+```text
+java -jar wxs-wlp_8.6.0.2.jar
+```
+
 * For the rest of these instructions we will assume this to be the WLP_SERVERDIR
 ```text
 set WLP_SERVERDIR=C:\work\java\wlp
 ```
  
-WebSphere eXtreme Scale 8.6.0.1
+WebSphere eXtreme Scale 8.6.0.2
 * Download link:  http://www.ibm.com/developerworks/downloads/ws/wsdg
 * Download the trial zip in a file called "extremescaletrial860.zip"
 * Unzip this zip into a directory
@@ -41,7 +52,7 @@ set WXS_SERVERDIR=C:\work\java\ObjectGrid
 ## Install the dependency that isn't available in Maven public repositories:
 ```text
 cd %WXS_SERVERDIR%\lib
-mvn install:install-file -Dfile=objectgrid.jar -DgroupId=com.ibm.websphere.objectgrid -DartifactId=objectgrid -Dversion=8.6.0.1 -Dpackaging=jar
+mvn install:install-file -Dfile=objectgrid.jar -DgroupId=com.ibm.websphere.objectgrid -DartifactId=objectgrid -Dversion=8.6.0.2 -Dpackaging=jar
 ```
 
 ## Get the Acme Air codebase
@@ -115,6 +126,7 @@ bin\server create server1
      <featureManager>
          <feature>jaxrs-1.1</feature>
          <feature>jndi-1.0</feature>
+         <feature>eXtremeScale.client-1.1</feature>
      </featureManager>
 ```
 * Copy the web application you previously built
