@@ -17,7 +17,7 @@ WebSphere Liberty 8.5.5.5
 
 * Install the WebSphere Liberty Profile Developers Runtime file into a directory of your choice
 ```text
-java -jar wlp-developers-runtime-8.5.0.2.jar
+java -jar wlp-developers-runtime-8.5.5.0.jar
 ```
 * At the end of the install it will ask for the directory and choose something like C:\work\java and it will create a directory call C:\work\java\wlp
 
