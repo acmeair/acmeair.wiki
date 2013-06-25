@@ -6,7 +6,7 @@ set PATH=%JAVA_HOME%\bin;%PATH%
 
 ## Download the following free for developers or trial versions of WebSphere software
 
-WebSphere Liberty 8.5.5.5
+WebSphere Liberty 8.5.5.0
 * Download link:  https://www.ibm.com/developerworks/community/blogs/wasdev/entry/download
 * Click on the "Download V8.5.5" image under "WebSphere Application Server Liberty Profile"
 * Click on the "Download" image, review and agree to the license, click the "Download Now" link and save the resulting "wlp-developers-runtime-8.5.5.0.jar" file.
