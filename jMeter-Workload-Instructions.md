@@ -34,7 +34,7 @@ Also needed is the json-simple library to jmeter's ext directory.
 ```text
 cd %ACMEAIR_SRCDIR%/acmeair-driver/src/main/scripts
 ```
-Edit the host.cvs file to be the appropriate name or address for the WebSphere Liberty server.
+Edit the host.csv file to be the appropriate name or address for the WebSphere Liberty server.
 The workload can be started using either the command line or JMeter's graphical interface.  
 
 To run the workload using the command line, some additional steps are needed to configure what will be collected in the output. Edit the %JMETER_DIR%/bin/jmeter.properties file setting the summariser properties to get basic output reporting.
